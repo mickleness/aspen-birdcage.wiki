@@ -37,7 +37,48 @@ The **input** tag represents something the user selects/enters, and this is pass
 
 This section includes examples **tool-input** XML files.
 
-## Example 1: Using Context and Default Values
+## Example 1: Autopopulating Inputs Based on Previous Configuration
+```
+<tool-input> 
+   <input name="reportOid" data-type="string" display-type="picklist" display-name="Report ID" default-value-source="session" default-value="sessionPref(pdf-simulator-report-param)">
+   <picklist field-id="rptReportId">
+    <field id="rptReportId" sort="true" />
+    <field id="rptName" />
+   </picklist>
+  </input>
+ </tool-input>
+```
+### Summary
+
+Some tools can have dozens of complex inputs, and it can be a pain to re-enter them each time. This example shows how to retrieve cached values from your last configuration.
+
+The original motivation here was a procedure that offered a "run in preview" mode feature. The output described what _would_ happen if the procedure saved its changes, and the user can use that information to tweak the inputs. So the expected use case was for the user to repeatedly open up this tool, tweak the inputs, and test it out. But if there are a dozen inputs: this is quite a chore! And it's not just tedious: it's prone to human error. Remembering a dozen technical options is exactly what computers are good at and what people are bad at.
+
+### Explanation
+
+The `default-value-source="session"` attribute means we'll use the user's current session to populate the default value. Your session ends when you log out; so this default value will be unique per user per session.
+
+Each session has a map of values called "session preferences". Here we carved out what should be a pretty unique name: "pdf-simulator-report-param". (This example is based on the PDF simulator portable report.) It's important that our session pref names are unique; if two tools start using the same session pref name: we'll start to see some weird results.
+
+This requires a (very) light Java tweak to make this work. In your tool's Java code you need code resembling:
+
+```
+    @Override
+    protected void saveState(UserDataContainer userData) throws X2BaseException {
+        super.saveState(userData);
+        userData.setSessionPref("pdf-simulator-report-param", getParameter("reportOid"));
+    }
+```
+
+So in the tool-input XML: we read the session pref data, and in the tool's Java code we set the session pref data.
+
+This is not a silver bullet that will make all your inputs infallibly cache-friendly, though. It's important to note that you can't _layer_ defaults.
+
+For example: what happens the first time you run this? The session pref for "pdf-simulator-report-param" will be empty. There's no way in the XML to say: "First check 'pdf-simulator-report-param', and if that's empty set the default to 'XYZ'".
+
+(There are some sophisticated tricks you can do with a `DynamicFormProcedure`, but that's a topic for another day...)
+
+## Example 2: Using Context and Default Values
 
 ```
 <tool-input context="com.x2dev.sis.model.beans.SisStudent">
