@@ -33,47 +33,6 @@ The **input** tag represents something the user selects/enters, and this is pass
 4. **default-value** This optional attribute is the default value for this input. This is interpreted in combination with the "default-value-source" attribute.
 5. **default-value-source** This optional attribute identifies how the default-value is interpreted. Possible values include "constant", "session" or "current". If this is missing then it is assumed to be "constant", which means the "default-value" attribute is taken as a literal value. If this is "current" then this refers to the UserDataContainer object (for example if `default-value="organization.currentContextOid"` then this is evaluated as `userDataContainer.getOrganization().getCurrentContextOid()`.) If this is "current" then the default-value is evaluated as a field based on the current record (for example `default-value="stdFieldA001"`).
 
-<!--
-  Each input element represents one input parameter.
-  
-    default-value-source - an optional source to the default value; used if the default value is
-      from an alternate source (i.e., not one of the "built-in" default value keywords, like
-      "today")
-    context-dependent - if true, the element will only be displayed in contexts matching the context
-      attribute of the parent report-input
-    required - if true, the report will not be executed until a value has been provided for the
-      input; note that if the input element is disabled, this validation does not take place
-    preference-key - a system preference key to decide the criteria to match in order to display the
-       input.
-    preference-value - the preference value to match in order to display the input.
-    org-attributes-dictionary-id - required if the display-type is "orgAttributes"; this attribute
-       specifies the ID of the extended dictionary used to define the Organization Attributes records
-       to use as the source of this input parameter
-    org-attributes-display-alias - required if the display-type is "orgAttributes"; this attribute
-       specifies the value from the Organization Attributes record to display to the user in the input
-       parameter
-    org-attributes-value-alias - required if the display-type is "orgAttributes"; this attribute
-       specifies the value from the Organization Attributes record to submit as the value of the input
-       parameter
--->
-<!ELEMENT input (condition*, option*, picklist?, disable*)>
-
-<!ATTLIST input
-          name                  CDATA   #REQUIRED
-          data-type             (string|integer|decimal|date|boolean) "string"
-          display-type          (text|checkbox|select|date|picklist|reference|school|textarea|hidden|org|orgAttributes) "text"
-          reference-table       CDATA   #IMPLIED
-          display-name          CDATA   #REQUIRED
-          default-value         CDATA   #IMPLIED
-          default-value-source  (parent|session|sql|preference|constant) #IMPLIED
-          context-dependent     (true|false) "false"
-          required              (true|false) "true"
-          preference-key        CDATA   #IMPLIED
-          preference-value      CDATA   #IMPLIED
-          org-attributes-dictionary-id  CDATA   #IMPLIED
-          org-attributes-display-alias  CDATA   #IMPLIED
-          org-attributes-value-alias    CDATA   #IMPLIED>
-
 # Examples
 
 This section includes examples **tool-input** XML files.
