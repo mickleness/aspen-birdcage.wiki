@@ -2,40 +2,185 @@ This page discusses Aspen's tool-input XML.
 
 Note this is not meant to be a complete guide, and the information presented here is not vetted by or approved by Follett. This is meant to a community-driven wiki page.
 
-# Context
+# Summary
 
 Any tool in Aspen (which can be a report, procedure, import, or export) includes an optional XML file that sets up the input parameters for that tool. This can include checkboxes, pulldowns, dates, picklists, text fields, labels, tabs, and groups.
 
-# XML Definitions
+The page presents a series of sample XML snippets you can use to help compose your own input parameters.
 
-This section describes known XML tags and attributes. This is not a complete list, and readers are welcome to add (or request) more info.
+Every **input** tag controls one piece of user-defined input. This can come in a variety of forms discussed below (dates, text fields, checkboxes, etc.). Each **input** tag has a **name** attribute, and in the Java code that accompanies the tool: that parameter can be accessed by calling ```getParameter(inputName)```.
 
-## tool-input
+## Date Inputs
 
-The **tool-input** tag is the root tag of an input XML file. It can include the following child tags: `input`, `text`, `group`, `tab`.
+This is a sample input for ```display-type="date"```:
 
-### Attributes
+```<input name="myDate" data-type="date" display-type="date" display-name="Date" default-value="today" />```
 
-1. **refresh** This optional attribute indicates the parent window should refresh when this tool completes. You should generally use this attribute as `refresh="0"`. The number here refers to the action ID that the parent window receives. A zero is a generic refresh. Occasionally Aspen developers may use a more specific ID, but that's because they have insider knowledge about which events the parent page supports.
-2. **context** This optional attribute identifies the type of record a procedure is typically run from. This must be a fully qualified classname, such as `context="com.x2dev.sis.model.beans.SisStudent"`. (What if you don't know what the classname of a record is? That's beyond the scope of this page, but the [Aspen-XR jar](https://github.com/mickleness/aspen-birdcage/wiki/Aspen-XR) can help.) As far as I can tell: the **context** attribute by itself does nothing. However if it is defined then _other_ tags can declare the attribute `context-dependent="true"` to refer to it.
-3. **encoding** This optional attribute identifies the file encoding used for imports and exports. For example: if you're exporting data to a 3rd party and they've said they prefer data encoded using "ISO-8859-1" or "UTF-8", then you can declare that here. Each tool may interpret this attribute differently by calling `getCharacterEncoding()` at its discretion. As a rule of thumb: this only affects reading or writing text (or csv) files. An HTML or Excel file probably ignores this attribute. (A zip file may ignore it, but the entries _inside_ that zip file may (?) use it.)
+The **default-value** attribute can be:
+1. "today"
+2. "firstOfMonth"
+3. "firstOfWeek"
+4. "lastOfMonth"
+5. "lastOfWeek"
+6. "districtYearEnd"
+7. "districtYearStart"
 
-## input
+The Java code that accompanies this tool can call:
+```
+PlainDate dateParam = (PlainDate) getParameter("myDate");
+```
 
-The **input** tag represents something the user selects/enters, and this is passed to the invoked tool as a parameter. It can include the following children tags: `condition`, `option`, `picklist`, `disable`.
+## Checkbox Inputs
 
-### Attributes
+This is a sample input for ```display-type="checkbox"```:
 
-1. **name** This required attribute uniquely identifies this input. The value that the user enters into this input is passed to the tool as a parameter with this name. (So in the Java code a developer can call: `getParameter("schoolYear")` to retrieve the input named "schoolYear".)
-2. **data-type** This optional attribute should be "string", "integer", "decimal", "date", "boolean". (By default it is assumed to be a string.) This affects the type of object a Java developer will receive (such as `java.lang.String`, `java.lang.Integer`, `java.math.BigDecimal`, `java.sql.Date`, `java.lang.Boolean`). Certain data types should usually be paired with certain display-types, but I'm not sure if this is enforced. (For example: if you have a boolean you probably want a checkbox.)
-3. **display-type** This optional attribute should be "text" (for a text field), "checkbox", "select" (for a pulldown menu), "date", "picklist", or "hidden" (to not show at all). (By default it is assumed to be text).
-4. **required** This optional boolean attribute indicates whether and input must be populated before the user can run the current tool. By default this is assumed to be "true", so you only need to declare this if you're making an input optional.
-4. **default-value** This optional attribute is the default value for this input. This is interpreted in combination with the "default-value-source" attribute.
-5. **default-value-source** This optional attribute identifies how the default-value is interpreted. Possible values include "constant", "session" or "current". If this is missing then it is assumed to be "constant", which means the "default-value" attribute is taken as a literal value. If this is "current" then this refers to the UserDataContainer object (for example if `default-value="organization.currentContextOid"` then this is evaluated as `userDataContainer.getOrganization().getCurrentContextOid()`.) If this is "current" then the default-value is evaluated as a field based on the current record (for example `default-value="stdFieldA001"`).
+```
+ <input name="excludeExcused" data-type="boolean" display-type="checkbox" display-name="Exclude excused" default-value="true" />
+```
+
+The Java code that accompanies this tool can call:
+```
+Boolean excludeExcusedParam = (Boolean) getParameter("excludeExcused");
+```
+
+## Text Field Inputs
+
+This is a sample input for ```display-type="text"```, which presents the user with a text field:
+```
+ <input name="emailRecipients" data-type="string"  display-type="text" display-name="Email to" required="false" default-value="" />
+```
+
+The Java code that accompanies this tool can call:
+```
+String emailParam = (String) getParameter("emailRecipients");
+```
+
+Note that by default the **required** attribute is assumed to be **true**. If this input is flagged as required and the user leaves it empty: they will see an error if they click the "Run" button. (But if the user types so much as a space in the text field: that makes it OK, because it's no longer empty.)
+
+## Select Inputs (Pulldowns)
+
+A ```display-type="select"``` presents the user with a fixed set of responses in a pulldown menu. Internally this can be backed by strings, integers, or booleans.
+
+### Strings
+
+This is a sample input for a **select** that stores its value as a string:
+
+```
+ <input name="saveBehavior" data-type="string" display-type="select" display-name="Save Behavior" default-value="saveNever" required="true">
+  <option value="saveNever" display-name="Don't Save Any Changes" />
+  <option value="saveAlways" display-name="Save All Possible Changes" />
+  <option value="saveZeroErrors" display-name="Only Save If Error-Free" />
+ </input>
+```
+
+The Java code that accompanies this tool can call:
+```
+String saveBehaviorParam = (String) getParameter("saveBehavior");
+```
+
+### Integers
+
+This is a sample input for a **select** that stores its value as an integer:
+
+```
+ <input name="queryBy" data-type="integer" display-type="select" display-name="Attendance to include" default-value="1">
+  <option value="0" display-name="Absences" />
+  <option value="1" display-name="Tardies" />
+  <option value="2" display-name="Dismissals" />
+ </input>
+```
+
+The Java code that accompanies this tool can call:
+```
+Integer queryParam = (Integer) getParameter("queryBy");
+```
+
+### Booleans
+This is a sample input for a **select** that stores its value as a boolean:
+
+```
+ <input name="homeLanguageFilter" data-type="boolean" display-type="select" display-name="Filter by language" >
+  <option value="0" display-name="All"/>
+  <option value="1" display-name="Enter below"/>
+ </input>
+```
+
+The Java code that accompanies this tool can call:
+```
+Boolean filterParam = (Boolean) getParameter("homeLanguageFilter");
+```
+
+## Reference (Pulldowns)
+
+A ```display-type="reference"``` input is a pulldown that lists values from a reference table. This is a sample that lists grade levels:
+
+```
+ <input name="startGrade" data-type="string" display-type="reference" display-name="Starting Grade:" reference-table="rtbGradeLevel" required="false" />
+```
+
+The Java code that accompanies this tool can call:
+```
+String gradeLevelParam = (String) getParameter("startGrade");
+```
+
+This String will come back as the grade level the user sees in the pulldown: "01", "06", "12", etc.
+
+Many schools have hundreds of reference tables, and schools can have unique reference tables... so we can't list all the possible reference tables here.
+
+Here are steps to identify possible reference tables you can list here:
+1. Open Aspen in District view
+2. Select the "Global" tab
+3. Select "All" in the sidebar
+5. Select "Reference Table"
+6. Right-click any link in the table and select "Copy Link Location"
+
+It will resemble something like:
+```
+javascript:doParamSubmit(2100, document.forms['contextListForm'], 'rtbDiplomaType')
+```
+
+Copy the last string (including any spaces), and paste it into the ```reference-table="rtbDiplomaType"``` attribute.
+
+## Picklists
+
+A ```display-type="picklist"``` input can open a popup window that lists tables of values to choose from. This is a sample picklist:
+
+```
+   <input name="contextOid" data-type="string" display-type="picklist" display-name="School Year:">
+       <picklist field-id="ctxSchoolYear">
+           <field id="ctxSchoolYear" sort="true" />
+           <field id="ctxContextName" />
+       </picklist>
+   </input>
+```
+
+The ```field-id="ctxSchoolYear"``` indicates the text the user sees in the parent window. The inner field tags indicate which fields are visible in the popup window.
+
+In the Java code we can retrieve the oid of the CTX and the CTX record itself by calling:
+```
+String ctxOid = (String) getParameter("contextOid");
+DistrictSchoolYearContext ctx = (DistrictSchoolYearContext) getBroker().getBeanByOid(DistrictSchoolYearContext.class, ctxOid);
+```
+
+## `tool-input` Attributes
+
+The `tool-input` tag is the root tag. Here are some possible attributes to use with this tag.
+
+### `refresh`
+
+This optional attribute indicates the parent window should refresh when this tool completes. You should generally use this attribute as `refresh="0"`. The number here refers to the action ID that the parent window receives. A zero is a generic refresh. Occasionally Aspen developers may use a more specific ID, but that's because they have insider knowledge about which events the parent page supports.
+
+### `context`
+
+This optional attribute identifies the type of record a procedure is typically run from. This must be a fully qualified classname, such as `context="com.x2dev.sis.model.beans.SisStudent"`. (What if you don't know what the classname of a record is? That's beyond the scope of this page, but the [Aspen-XR jar](https://github.com/mickleness/aspen-birdcage/wiki/Aspen-XR) can help.) As far as I can tell: the **context** attribute by itself does nothing. However if it is defined then _other_ tags can declare the attribute `context-dependent="true"` to refer to it.
+
+### `encoding`
+
+This optional attribute identifies the file encoding used for imports and exports. For example: if you're exporting data to a 3rd party and they've said they prefer data encoded using "ISO-8859-1" or "UTF-8", then you can declare that here. Each tool may interpret this attribute differently by calling `getCharacterEncoding()` at its discretion. As a rule of thumb: this only affects reading or writing text (or csv) files. An HTML or Excel file probably ignores this attribute. (A zip file may ignore it, but the entries _inside_ that zip file may (?) use it.)
 
 # Examples
 
-This section includes examples **tool-input** XML files.
+This section includes sample **tool-input** XML files.
 
 ## Example 1: Autopopulating Inputs Based on Previous Configuration
 ```
