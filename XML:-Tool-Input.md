@@ -219,7 +219,7 @@ So in the tool-input XML: we read the session pref data, and in the tool's Java 
 
 This is not a silver bullet that will make all your inputs infallibly cache-friendly, though. It's important to note that you can't _layer_ defaults.
 
-For example: what happens the first time you run this? The session pref for "pdf-simulator-report-param" will be empty. There's no way in the XML to say: "First check 'pdf-simulator-report-param', and if that's empty set the default to 'XYZ'".
+For example: what happens the first time you run this? The session pref for "pdf-simulator-report-param" will be empty. There's no way in the XML to say: "First check 'pdf-simulator-report-param', and if that's empty set the default to 'XYZ'". This can be a significant problem if you're working with a date and you need the default date to be "firstOfMonth".
 
 (There are some sophisticated tricks you can do with a `DynamicFormProcedure`, but that's a topic for another day...)
 
@@ -227,22 +227,9 @@ For example: what happens the first time you run this? The session pref for "pdf
 
 ```
 <tool-input context="com.x2dev.sis.model.beans.SisStudent">
-  <input name="gradeLevel" data-type="string" display-type="select" display-name="Grade Level">
-            <option value="01" display-name="1st Grade" />
-            <option value="02" display-name="2nd Grade" />
-            <option value="03" display-name="3rd Grade" />
-            <option value="04" display-name="4th Grade" />
-            <option value="05" display-name="5th Grade" />
-    </input>
-
-  <input name="gradeLevel" data-type="string" display-type="select" display-name="Grade Level" context-dependent="true" default-value-source="current" default-value="stdGradeLevel">
-            <option value="01" display-name="1st Grade" />
-            <option value="02" display-name="2nd Grade" />
-            <option value="03" display-name="3rd Grade" />
-            <option value="04" display-name="4th Grade" />
-            <option value="05" display-name="5th Grade" />
-    </input>
- </tool-input>
+  <input name="gradeLevel" data-type="string" display-type="reference"  reference-table="rtbGradeLevel" display-name="Grade Level"/>
+  <input name="gradeLevel" data-type="string" display-type="reference"  reference-table="rtbGradeLevel" display-name="Grade Level" context-dependent="true" default-value-source="current" default-value="stdGradeLevel"/>
+</tool-input>
 ```
 ### Summary
 
@@ -258,20 +245,14 @@ Let's start by explaining this simpler example:
 
 ```
 <tool-input>
-  <input name="gradeLevel" data-type="string" display-type="select" display-name="Grade Level" default-value-source="current" default-value="stdGradeLevel">
-            <option value="01" display-name="1st Grade" />
-            <option value="02" display-name="2nd Grade" />
-            <option value="03" display-name="3rd Grade" />
-            <option value="04" display-name="4th Grade" />
-            <option value="05" display-name="5th Grade" />
-    </input>
- </tool-input>
+  <input name="gradeLevel" data-type="string" display-type="reference"  reference-table="rtbGradeLevel" display-name="Grade Level" default-value-source="current" default-value="stdGradeLevel"/>
+</tool-input>
 ```
 
 The **input** tag above ends with two important attributes:
 
 1. `default-value-source="current"` This indicates that the default value for this pulldown is going to be derived from the currently selected record.
-2. `default-value="stdGradeLevel"` The value of the field "stdGradeLevel" from the current record becomes the default selection for this pulldown. Here it's important that the values for the pulldown menu items exactly match the values in the "stdGradeLevel" field. For example if the pulldown listed values like "1", "2", "3", "4", "5", but the "stdGradeLevel" field resolved to "01", "02", "03", "04", "05": then Aspen wouldn't find any matches.
+2. `default-value="stdGradeLevel"` The value of the field "stdGradeLevel" from the current record becomes the default selection for this pulldown.
 
 This XML will work find if you invoke it from a student's page.
 
