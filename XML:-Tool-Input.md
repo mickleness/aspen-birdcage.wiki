@@ -25,6 +25,9 @@ The **default-value** attribute can be:
 6. "districtYearEnd"
 7. "districtYearStart"
 
+If you want to set a specific date, you can use format the date using MM-DD-YYYY. For example January 10th, 2015 would be expressed as:
+```<input name="myDate" data-type="date" display-type="date" display-name="Date" default-value="1/10/2015" />```
+
 The Java code that accompanies this tool can call:
 ```
 PlainDate dateParam = (PlainDate) getParameter("myDate");
