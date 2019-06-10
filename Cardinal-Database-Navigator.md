@@ -1,6 +1,12 @@
-The Cardinal Database Navigator (or "Cardinal") is a webpage that helps you construct model property paths and navigate Aspen database relationships.
+The Cardinal Database Navigator (or "Cardinal") is a webpage that helps you construct model property paths and navigate Aspen database relationships. (You can download the Aspen tool bundle [here](https://github.com/mickleness/aspen-birdcage/raw/master/target/bundles/Cardinal%20Export.bundle).)
 
 Every time you select a table a new column is added on the right to further navigate that table. If you eventually select a field/attribute: the rightmost column is a list of column attributes (like the type of that attribute, the number of characters it allows, whether is read-only, etc.).
+
+For example, here is a screenshot showing the model property "relStdPsnOid.psnDob":
+
+![Screenshot Showing relStdPsnOid.psnDob Property](https://github.com/mickleness/aspen-birdcage/raw/master/resources/cardinal-relStdPsnOid-psnDob.png)
+
+
 
 When you've navigated to a useful path: the model property and Java bean paths are shown in text fields towards the bottom of the window. Click one of the "Copy" buttons to copy that path. (Then you can paste it into an XML import/export!)
 
