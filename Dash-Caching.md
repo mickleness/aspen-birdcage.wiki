@@ -4,7 +4,7 @@ This page describes a caching architecture for Aspen tools called Dash.
 
 ## Introduction
 
-Dash was primarily developed to speed up Aspen tools. It happens to also reduce the amount of queries we pass to the database, but that isn't it's main goal.
+Dash was primarily developed to speed up Aspen tools. It happens to also reduce the amount of queries we pass to the database, but that isn't its main goal.
 
 In the "Results" section I describe how it reduced a 2.25-hr procedure by 50 minutes, but each tool will see very different results. (Some tools may see no performance gains at all.)
 
