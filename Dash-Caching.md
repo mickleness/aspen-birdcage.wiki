@@ -77,6 +77,8 @@ GraduationManager graduationManager;
 graduationManager.determineGraduationStatus(..)
 ```
 
+This particular task involves a lot of redundant queries. For example: if you have 10 seniors, maybe 4 of them share the same English class, 3 share the same math class, 2 share the same history class, etc. A lot of our queries heavily overlap previous queries. (But at the same time: of course we need the unique grades for each student too, and those are unique and won't benefit from caching.)
+
 Without Dash the execution time (for a single thread) was 136 minutes, and with Dash the execution time was 85 minutes.
 
 <img src="https://docs.google.com/spreadsheets/d/e/2PACX-1vReMHUlr50ef4X1JReBvGVyGA_m9CopfUf9mBjl7jBtoOtFEMmnjUCyQU-AoY4TbDbAN_PUlRjxo1Wb/pubchart?oid=663964882&amp;format=image" alt="Chart showing execution times with/without using Dash with varying numbers of threads">
