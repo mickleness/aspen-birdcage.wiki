@@ -4,7 +4,7 @@ One Roster is a specification. It's a simple set of tables used to represent edu
 
 One Roster comes in two general flavors:
 
-## An API
+## What is the "One Roster API"?
 
 This is probably the better (more modern) flavor. With an API: another product can talk directly to Aspen's servers whenever it wants to (or when you tell it to) and pull the data it wants. (It can also pull/query only *targeted* bits of data, which reduces the server's workload.)
 
@@ -13,9 +13,9 @@ If possible: Follett prefers you use the One Roster API. I have never personally
 The formal API specifications are here:
 http://www.imsglobal.org/oneroster-v11-final-specification
 
-## A CSV Export
+## What is the "One Roster CSV Export"?
 
-You can export a cluster of CSV tables in a zip archive.
+You can export One Roster data as a series of CSV tables in a zip archive.
 
 I wrote the first few drafts of this for Follett back around 2016-ish. Last I knew: these were still available on Pando. I think someone even updated them in my absence. (Not a lot, but at least a few changes trickled in.)
 
