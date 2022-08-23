@@ -28,7 +28,7 @@ I still do some light maintenance/enhancements to Aspen's One Roster CSV export,
 
 https://github.com/mickleness/aspen-birdcage/blob/master/src/org/abc/tools/exports/OneRosterExport_1_1_Birdcage.java
 
-I am no longer affiliated with Follett/Aspen, though. So I can't update *their* copy on Pando.
+I am no longer affiliated with Follett/Aspen, though. So I can't update *their* copy on Pando. This open-source space (that you're reading now) is called "Birdcage", so this One Roster CSV Export has "Birdcage" in its name.
 
 # What Are the Enhancements?
 
