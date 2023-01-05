@@ -98,6 +98,8 @@ You should see a table of jar ID's. Four or five years ago the Customizations ja
 
 There may also be ID's related to SIF jars. Or there may be an empty table with no jars at all.
 
+If you have a Customizations jar ID: make a note of what it is, and proceed to the "Integrate" section.
+
 ## Installing the Customizations Jar
 
 If you don't already have the customizations jar, you need to install it. Here's how:
@@ -106,13 +108,17 @@ If you don't already have the customizations jar, you need to install it. Here's
 2. In Aspen under the "Tools" tab: select "Procedures".
 3. Under the "Options" menu: select "Upload Jar..."
 4. Upload the jar from step 1.
+5. Look at the available jar IDs. One or more should start with "Cust". Select and copy the highest number you see. (For example "Cust180508" indicates that jar was built in 2018 on May 8th.) Remember this ID for the "Integrate" section.
 
-Now to make your tool compile with the customizations jar:
+## Integrate the Customizations Jar With Your Aspen Tool
 
-5. Look at the available jar IDs. One or more should start with "Cust". Select and copy the highest number you see. (For example "Cust180508" indicates that jar was built in 2018 on May 8th.)
-6. Navigate to your tool
-7. Turn on the "Jar Plugin" field if it's not already in your field set.
-8. Paste the jar ID from your clipboard into the "Jar Plugin" field.
+By now you should know the Customization Jar ID. (If you don't: revisit the last two sections.)
+
+Here's how to integrate it with you Aspen import/export/procedure:
+
+1. Navigate to your tool
+2. Turn on the "Jar Plugin" field if it's not already in your field set.
+3. Paste the jar ID from your clipboard into the "Jar Plugin" field.
 
 ## Migration
 
