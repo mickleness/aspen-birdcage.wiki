@@ -87,7 +87,20 @@ Tools cannot be fully migrated if they instantiate their own X2Brokers outside o
 
 The one notable exception regarding logging is `retrieveReference`. For example: if a query returns a SisStudent and you call `myStudent.getPerson()` then that implicitly uses a different broker (that we can't monitor) to get the SisPerson bean.
 
+## Checking Customizations Jar Versions / Availability
+
+Cub tools require the Customizations jar. Do you already have a version installed? Here's how to find out:
+
+1. In Aspen under the "Tools" tab: select "Procedures".
+2. Under the "Options" menu: select "Upload Jar..."
+
+You should see a table of jar ID's. Four or five years ago the Customizations jar had an ID resembling "Cust180508" (where the numbers indicated the date (YYMMDD) that jar was released). I think (?) in more recent years there are new naming conventions, so you might (?) see new IDs like "customization".
+
+There may also be ID's related to SIF jars. Or there may be an empty table with no jars at all.
+
 ## Installing the Customizations Jar
+
+If you don't already have the customizations jar, you need to install it. Here's how:
 
 1. Download the customizations jar. [Here](https://github.com/mickleness/aspen-birdcage/blob/master/lib/customizations.jar) is a copy, but there might be a more up-to-date copy with Pando's portable reports.
 2. In Aspen under the "Tools" tab: select "Procedures".
