@@ -173,9 +173,9 @@ If you have an XML-based export that doesn't use any Java source code, follow th
 1. Add this Java source code to your XML export:
 
 ```
-import com.follett.cust.cub.XmlDefinitionImportCub;
+import com.follett.cust.cub.XmlDefinitionExportCub;
 
-public class MyExport extends XmlDefinitionImportCub {
+public class MyExport extends XmlDefinitionExportCub {
   // intentionally empty
 }
 ```
