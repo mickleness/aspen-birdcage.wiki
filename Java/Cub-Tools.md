@@ -103,7 +103,9 @@ Now to make your tool compile with the customizations jar:
 
 ## Migration
 
-To migrate a tool to the cub architecture, you should start with these steps:
+### For Java-based Tools:
+
+To migrate a Java-based tool to the cub architecture, you should start with these steps:
 
 1. Add "Cub to the end of the class name you're extending. Here is the current list of supported cub tools:
 
@@ -124,3 +126,41 @@ To migrate a tool to the cub architecture, you should start with these steps:
 2. In every non-private method: try calling `super.methodName()` first. For example: if you've overwritten `initialize` or or `saveState`: call `super.initialize()` or `super.saveState(userData)` first. The cub classes probably use those methods.
 3. Remove transactions. The "preview-only" feature relies on running the tool in a single transaction that can be rolled back if there is an error or if the user indicated they never wanted to save changes.
 4. Fix potential errors and/or test. The method signatures were intended to be as low-maintenance as possible to help migrate to the cub architecture.
+
+### For XML-based Imports
+
+If you have an XML-based import that doesn't use any Java source code, follow these steps after installing the Customizations jar:
+
+1. Add this Java source code to your XML import:
+
+```
+import com.follett.cust.cub.XmlDefinitionImportCub;
+
+public class MyImport extends XmlDefinitionImportCub {
+  // intentionally empty
+}
+```
+
+(An import can have XML *and* Java defined at the same time. By default all XML imports execute `com.follett.fsc.core.k12.tools.imports.XmlDefinitionImport`, but you can override that.)
+
+2. Compile the import. (If this step fails: it probably means the Customizations jar isn't installed correctly.)
+3. (Optional) In the input parameter XML, you can now copy and paste the `saveBehavior` parameter defined above.
+4. Save the import
+
+### For XML-based Exports
+
+If you have an XML-based export that doesn't use any Java source code, follow these steps after installing the Customizations jar:
+
+1. Add this Java source code to your XML export:
+
+```
+import com.follett.cust.cub.XmlDefinitionImportCub;
+
+public class MyExport extends XmlDefinitionImportCub {
+  // intentionally empty
+}
+```
+
+2. Compile the export.
+3. (Optional) In the input parameter XML, you can now copy and paste the `exportFileType` parameter defined above.
+4. Save the export.
