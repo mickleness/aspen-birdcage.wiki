@@ -94,11 +94,11 @@ Cub tools require the Customizations jar. Do you already have a version installe
 1. In Aspen under the "Tools" tab: select "Procedures".
 2. Under the "Options" menu: select "Upload Jar..."
 
-You should see a table of jar ID's. Four or five years ago the Customizations jar had an ID resembling "Cust180508" (where the numbers indicated the date (YYMMDD) that jar was released). I think (?) in more recent years there are new naming conventions, so you might (?) see new IDs like "customization".
+As of this writing the latest ID for the Customizations jar resembles "Cust2.03". If you see something like "Cust170919" that works too. (The 6 numbers are the release date: YYMMDD.)
 
-There may also be ID's related to SIF jars. Or there may be an empty table with no jars at all.
+![image](https://user-images.githubusercontent.com/7669569/211905932-1329760a-aaf3-4abb-8b80-d323d4ccc244.png)
 
-If you have a Customizations jar ID: make a note of what it is, and proceed to the "Integrate" section.
+The "Upload Time" is probably a decent indicator of which one is more recent. Copy the most recent jar ID and go on to the "Integrate" section.
 
 ## Installing the Customizations Jar
 
@@ -108,7 +108,7 @@ If you don't already have the customizations jar, you need to install it. Here's
 2. In Aspen under the "Tools" tab: select "Procedures".
 3. Under the "Options" menu: select "Upload Jar..."
 4. Upload the jar from step 1.
-5. Look at the available jar IDs. One or more should start with "Cust". Select and copy the highest number you see. (For example "Cust180508" indicates that jar was built in 2018 on May 8th.) Remember this ID for the "Integrate" section.
+5. Look at the available jar IDs: copy the most recently added one. (It should start with "Cust".)
 
 ## Integrate the Customizations Jar With Your Aspen Tool
 
@@ -117,8 +117,8 @@ By now you should know the Customization Jar ID. (If you don't: revisit the last
 Here's how to integrate it with you Aspen import/export/procedure:
 
 1. Navigate to your tool
-2. Turn on the "Jar Plugin" field if it's not already in your field set.
-3. Paste the jar ID from your clipboard into the "Jar Plugin" field.
+2. Turn on the "Jar Plugin Path" field if it's not already in your field set. Note: there are two fields that start with "Jar". You need "Jar Plugin Path" and NOT "Jar Plugin ID"
+3. Paste the jar ID from your clipboard into the "Jar Plugin Path" field.
 
 ## Migration
 
@@ -145,41 +145,3 @@ To migrate a Java-based tool to the cub architecture, you should start with thes
 2. In every non-private method: try calling `super.methodName()` first. For example: if you've overwritten `initialize` or or `saveState`: call `super.initialize()` or `super.saveState(userData)` first. The cub classes probably use those methods.
 3. Remove transactions. The "preview-only" feature relies on running the tool in a single transaction that can be rolled back if there is an error or if the user indicated they never wanted to save changes.
 4. Fix potential errors and/or test. The method signatures were intended to be as low-maintenance as possible to help migrate to the cub architecture.
-
-### For XML-based Imports
-
-If you have an XML-based import that doesn't use any Java source code, follow these steps after installing the Customizations jar:
-
-1. Add this Java source code to your XML import:
-
-```
-import com.follett.cust.cub.XmlDefinitionImportCub;
-
-public class MyImport extends XmlDefinitionImportCub {
-  // intentionally empty
-}
-```
-
-(An import can have XML *and* Java defined at the same time. By default all XML imports execute `com.follett.fsc.core.k12.tools.imports.XmlDefinitionImport`, but you can override that.)
-
-2. Compile the import. (If this step fails: it probably means the Customizations jar isn't installed correctly.)
-3. (Optional) In the input parameter XML, you can now copy and paste the `saveBehavior` parameter defined above.
-4. Save the import
-
-### For XML-based Exports
-
-If you have an XML-based export that doesn't use any Java source code, follow these steps after installing the Customizations jar:
-
-1. Add this Java source code to your XML export:
-
-```
-import com.follett.cust.cub.XmlDefinitionExportCub;
-
-public class MyExport extends XmlDefinitionExportCub {
-  // intentionally empty
-}
-```
-
-2. Compile the export.
-3. (Optional) In the input parameter XML, you can now copy and paste the `exportFileType` parameter defined above.
-4. Save the export.
