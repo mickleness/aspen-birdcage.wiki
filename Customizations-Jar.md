@@ -37,7 +37,7 @@ If the customization team writes an export for you in 2020: they may attach a sp
 
 This way each tool only ever references the jar it was originally shipped with. The new jar may be filled with awesome new features and bug fixes, but it may also introduce side effects. The last thing you want is for a nightly export that has been running every week since 2020 to break overnight because someone touched some completely unrelated import, right?
 
-Now if you know the latest jar includes some important fixes that your 2020 tool may benefit from: you can try to upgrade the jar it references. If you're feeling bold you can switch the jar ID yourself, or if you're feeling rich you can petition the customizations team to do it for you. But that needs to a deliberate step where someone (either you or Follett) is responsible for testing it to make sure it doesn't introduce any unintended side effects.
+Now if you know the latest jar includes some important fixes that your 2020 tool may benefit from: you can try to upgrade the jar it references. If you're feeling bold you can switch the jar ID yourself, or if you're feeling rich you can petition the customizations team to do it for you. But that needs to be a deliberate step where someone (either you or Follett) is responsible for testing it to make sure it doesn't introduce any unintended side effects.
 
 # How Aspen Tools Reference Jars
 
