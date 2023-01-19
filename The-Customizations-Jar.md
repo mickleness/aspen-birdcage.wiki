@@ -71,12 +71,12 @@ If you try to compile a tool and it says something like `package com.follett.cus
 
 # Where Can I Find the Customizations Jar?
 
-The best answer is "from the customizations team". They'll always have the most up-to-date release.
+The best answer is "from the customizations team".
 
-But this wiki is not run by them.
+But this wiki is not run by them, so... all I can offer instead are copies like [this one](https://github.com/mickleness/aspen-birdcage/blob/master/lib/customizations.jar) from 2022.
 
+You can also go through Pando's [Aspen's Portable Solutions](https://pando.myfollett.com/pando/catalog/index.html) and download some of the large zipped tools. Peak inside the zip file: they probably have a .jar file in there.
 
-
-
+Once you have a jar file: follow the [steps here](https://github.com/mickleness/aspen-birdcage/wiki/The-Customizations-Jar/_edit#what-are-aspen-jars) to access the "Import" button to add your jar.
 
 
