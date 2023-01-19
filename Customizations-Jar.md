@@ -77,6 +77,6 @@ But this wiki is not run by them, so... all I can offer instead are copies like 
 
 You can also go through Pando's [Aspen's Portable Solutions](https://pando.myfollett.com/pando/catalog/index.html) and download some of the large zipped tools. Peak inside the zip file: they probably have a .jar file in there.
 
-Once you have a jar file: follow the [steps here](https://github.com/mickleness/aspen-birdcage/wiki/The-Customizations-Jar/_edit#what-are-aspen-jars) to access the "Import" button to add your jar.
+Once you have a jar file: follow the [steps here](https://github.com/mickleness/aspen-birdcage/wiki/Customizations-Jar/_edit#what-are-aspen-jars) to access the "Import" button to add your jar.
 
 
