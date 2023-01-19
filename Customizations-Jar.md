@@ -27,10 +27,6 @@ Jar files can also be digitally signed as a security precaution. All Aspen jars 
 
 As of this writing I think there are only two Aspen teams that develop their own jars: the SIF team and the customization team.
 
-I'm guessing some of the incentive for adding jar support includes:
-* It encourages [code reuse](https://en.wikipedia.org/wiki/Code_reuse), which is a pillar of modern programming. For example: if you write code that allows XLSX export you don't want to copy and paste that into 20 different exports. You want it in one place (now the jar), and 20 different tools can reference it.
-* It allows teams to release updates on their own schedule. The "core team" plans Aspen releases several months in advance, and its understandably hard to get them to adjust their release schedule. But if a crisis comes up: the customizations team shouldn't want to wait months until Aspen X.Y gets released. They should be able to push an update to their code tomorrow.
-
 ### Why Are There So Many Jars?
 
 The short answer: for your protection.
