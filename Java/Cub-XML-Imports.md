@@ -1,5 +1,7 @@
 This page describes how to configure an XML-based import to use [Cub-style output](https://github.com/mickleness/aspen-birdcage/wiki/Cub-Tools).
 
+(Also this will let your XML import accept XLSX files.)
+
 # Verification
 
 This assumes you already have an XML-based import.
