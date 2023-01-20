@@ -1,4 +1,4 @@
-This page describes how to configure an XML-based export to use [Cub-style output](https://github.com/mickleness/aspen-birdcage/wiki/Cub-Tools).
+This page describes how to configure an XML-based export to use [the Cub architecture](https://github.com/mickleness/aspen-birdcage/wiki/Cub-Tools) so your exported file can use a CSV or XLS file extension.
 
 # Verification
 
