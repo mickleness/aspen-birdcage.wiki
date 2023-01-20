@@ -27,7 +27,16 @@ Once you have a jar file on your machine: follow the steps in the first step and
 
 Every Aspen tool has two fields that can reference jars. These fields are hidden by default, so if you want to view/edit them you have to modify the current field set to include "Jar ID" and "Jar Plugin Path".
 
-If a tool references a jar: then when you export it as a zipped tool bundle the jar is automatically stored in the zip archive. (That's usually why *some* tools are well over 1 MB, and some tools are under 10 KB.)
+Here are steps to add these fields to your imports. (You may need to repeat these steps for each tool type: imports/exports/etc.)
+
+1. Click the "Imports" side tab (so you're in list view)
+2. Click the "Field set menu" button, then "Manage Field Sets"
+3. Either edit or copy an existing field set
+4. Click "Edit"
+5. Make sure "Jar Plugin ID" and "Jar Plugin Field" are included in the field set
+6. Save the field set changes as you close windows.
+7. Navigate to the import you're interested in.
+8. In the upper-right: change the field set to the field set you just updated
 
 I don't know exactly why there are *two* fields instead of one, but here's what (I think) I know about these two fields:
 
