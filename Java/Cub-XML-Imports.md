@@ -14,15 +14,15 @@ If you're not sure if your import is XML-based, follow these steps:
 
 # Installing the Customizations Jar
 
-Make sure you have a copy of the customizations jar available. Follow the steps on [this page](https://github.com/mickleness/aspen-birdcage/wiki/Customizations-Jar) and copy the "Jar ID".
+Make sure you have a copy of the customizations jar available. Follow the steps on [this page](https://github.com/mickleness/aspen-birdcage/wiki/Customizations-Jar) and copy the "Jar ID" to your clipboard.
 
 # Configuring XML Import
 
 1. Click the "Tools" tab
 2. Click the "Imports" side tab
 3. Navigate to the import you're interested in.
-4. Make sure your current field set includes the "Jar Plugin ID" field. (It is hidden by default, so the first time you try this you'll need to add that field.)
-5. Set the "Jar Plugin ID" field to "Cust191013:com.follett.cust.cub.XmlDefinitionImportCub", but replace "Cust191013" with whatever your exact jar ID is.
+4. Make sure your current field set includes the `Jar Plugin ID` field. (It is hidden by default, so the first time you try this you'll need to add that field.)
+5. Set the `Jar Plugin ID` field to `Cust191013:com.follett.cust.cub.XmlDefinitionImportCub`, but replace "Cust191013" with whatever your exact jar ID is.
 
 # Input Parameters
 
