@@ -13,6 +13,16 @@ You should see something like this:
 
 ![image](https://user-images.githubusercontent.com/7669569/211905932-1329760a-aaf3-4abb-8b80-d323d4ccc244.png)
 
+# Where Can I Find the Customizations Jar?
+
+If your "Plugin information" table shows any IDs that start with "Cust": those are customization jars. You already have one (or more) installed.
+
+If you don't have one: you can download [this copy](https://github.com/mickleness/aspen-birdcage/blob/master/lib/customizations.jar) from 2022. Really the customizations team is the best source to get the most current customizations jar -- but this wiki isn't run by them.
+
+You can also go through Pando's [Aspen's Portable Solutions](https://pando.myfollett.com/pando/catalog/index.html) and download some of the large zipped tools. Peak inside the zip file: they probably have a .jar file in there.
+
+Once you have a jar file on your machine: follow the steps in the first step and click the "Import" button to add that jar.
+
 # How Aspen Tools Reference Jars
 
 Every Aspen tool has two fields that can reference jars. These fields are hidden by default, so if you want to view/edit them you have to modify the current field set to include "Jar ID" and "Jar Plugin Path".
@@ -38,16 +48,6 @@ For example:
 Support your tool's Java source code extends `com.follett.cust.cub.XmlDefinitionImportCub`. In order to compile without errors, the "Jar Plugin Path" field needs to be set to a jar ID such as `Cust191013`.
 
 If you try to compile a tool and it says something like `package com.follett.cust.cub does not exist` or `cannot find symbol`: that may mean the Java source code is trying to refer to a jar, but the "Jar Plugin Path" field is empty/incorrect.
-
-# Where Can I Find the Customizations Jar?
-
-The best answer is "from the customizations team".
-
-But this wiki is not run by them, so... all I can offer instead are copies like [this one](https://github.com/mickleness/aspen-birdcage/blob/master/lib/customizations.jar) from 2022.
-
-You can also go through Pando's [Aspen's Portable Solutions](https://pando.myfollett.com/pando/catalog/index.html) and download some of the large zipped tools. Peak inside the zip file: they probably have a .jar file in there.
-
-Once you have a jar file on your machine: follow the at the top of this page to access the "Import" button to add your jar.
 
 # Technical Details
 
@@ -81,4 +81,5 @@ To my knowledge there are only two things that are unique about an Aspen jar (vs
 1. The "jar ID" that Aspen relies on is embedded in the MANIFEST.MF file.
 2. The contents are signed with a unique Follett certificate.
 
+And every few years: code certificates expire. That means every few years a jar that *used* to upload fine will fail as a security precaution. When this happens you need to ping Aspen's customization team for an up-to-date (newly resigned) jar.
 
