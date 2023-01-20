@@ -4,7 +4,7 @@ This page describes a set of Aspen tools known as the "Cub Architecture" that of
 
 Aspen's basic tools (imports, exports, reports and procedures) haven't changed much over the years. The cub tools are an attempt to modernize these tools with some new ideas. The primary goal is to offer useful feedback/features for Aspen users, and a secondary goal is to make adopting these changes as easy as possible for developers.
 
-These tools are available in the [customizations jar](https://github.com/mickleness/aspen-birdcage/blob/master/lib/customizations.jar). These were written by Follett's customization's team and can be integrated into most Aspen tools.
+The Cub architecture is available in the [customizations jar](https://github.com/mickleness/aspen-birdcage/wiki/Customizations-Jar). These were written by Follett's customization's team and can be integrated into most Aspen tools.
 
 # Features / Enhancements
 
@@ -87,38 +87,16 @@ Tools cannot be fully migrated if they instantiate their own X2Brokers outside o
 
 The one notable exception regarding logging is `retrieveReference`. For example: if a query returns a SisStudent and you call `myStudent.getPerson()` then that implicitly uses a different broker (that we can't monitor) to get the SisPerson bean.
 
-## Checking Customizations Jar Versions / Availability
+## Referencing The Customizations Jar
 
-Cub tools require the Customizations jar. Do you already have a version installed? Here's how to find out:
+First make sure you've installed the Customizations jar. Follow the steps on [this page](https://github.com/mickleness/aspen-birdcage/wiki/Customizations-Jar) to identify the ID of a recent install. (The cub architecture has been around since at least 2019, so any recent version should work.)
 
-1. In Aspen under the "Tools" tab: select "Procedures".
-2. Under the "Options" menu: select "Upload Jar..."
+1. Navigate in Aspen to the tool you want to modify.
+2. Make sure the field set for your tool includes the "Jar Plugin Path" field.
+3. In the "Jar Plugin Path" field: paste the jar ID. (It should resemble something like `Cust2.03` or `Cust170919`)
+4. Save your tool
 
-As of this writing the latest ID for the Customizations jar resembles "Cust2.03". If you see something like "Cust170919" that works too. (The 6 numbers are the release date: YYMMDD.)
-
-![image](https://user-images.githubusercontent.com/7669569/211905932-1329760a-aaf3-4abb-8b80-d323d4ccc244.png)
-
-The "Upload Time" is probably a decent indicator of which one is more recent. Copy the most recent jar ID and go on to the "Integrate" section.
-
-## Installing the Customizations Jar
-
-If you don't already have the customizations jar, you need to install it. Here's how:
-
-1. Download the customizations jar. [Here](https://github.com/mickleness/aspen-birdcage/blob/master/lib/customizations.jar) is a copy, but there might be a more up-to-date copy with Pando's portable reports.
-2. In Aspen under the "Tools" tab: select "Procedures".
-3. Under the "Options" menu: select "Upload Jar..."
-4. Upload the jar from step 1.
-5. Look at the available jar IDs: copy the most recently added one. (It should start with "Cust".)
-
-## Integrate the Customizations Jar With Your Aspen Tool
-
-By now you should know the Customization Jar ID. (If you don't: revisit the last two sections.)
-
-Here's how to integrate it with you Aspen import/export/procedure:
-
-1. Navigate to your tool
-2. Turn on the "Jar Plugin Path" field if it's not already in your field set. Note: there are two fields that start with "Jar". You need "Jar Plugin Path" and NOT "Jar Plugin ID"
-3. Paste the jar ID from your clipboard into the "Jar Plugin Path" field.
+Now the next time you recompile your java source code: you should be able to reference classes like `com.follett.cust.cub.ExportJavaSourceCub` without a compiler error. (See below for a table of classes.)
 
 ## Migration
 
